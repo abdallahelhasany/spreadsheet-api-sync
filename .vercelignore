@@ -1,0 +1,8 @@
+node_modules
+vendor
+tests
+.github
+*.md
+!README.md
+.env
+.env.example

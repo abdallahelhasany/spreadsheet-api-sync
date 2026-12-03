@@ -29,3 +29,5 @@ Thumbs.db
 /database/*.sqlite
 /database/*.sqlite-*
 /storage/app/sheets
+.vercel
+.env*
