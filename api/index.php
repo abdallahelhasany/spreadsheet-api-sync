@@ -8,6 +8,33 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
+// Serverless defaults, applied only when the platform did not set them,
+// so the app boots the same way for CLI and git-triggered deployments.
+$serverlessDefaults = [
+    'APP_ENV' => 'production',
+    'APP_DEBUG' => 'false',
+    'LOG_CHANNEL' => 'stderr',
+    'SESSION_DRIVER' => 'cookie',
+    'SESSION_SECURE_COOKIE' => 'true',
+    'CACHE_STORE' => 'array',
+    'QUEUE_CONNECTION' => 'sync',
+    'APP_MAINTENANCE_DRIVER' => 'file',
+    'DB_CONNECTION' => 'sqlite',
+    'DB_DATABASE' => '/tmp/database.sqlite',
+    'VIEW_COMPILED_PATH' => '/tmp/storage/framework/views',
+    'MAIL_MAILER' => 'log',
+];
+if (!empty($_SERVER['HTTP_HOST'])) {
+    $serverlessDefaults['APP_URL'] = 'https://' . $_SERVER['HTTP_HOST'];
+}
+foreach ($serverlessDefaults as $k => $v) {
+    if (getenv($k) === false || getenv($k) === '') {
+        putenv("$k=$v");
+        $_ENV[$k] = $v;
+        $_SERVER[$k] = $v;
+    }
+}
+
 // Vercel sits behind a proxy; mark the request as HTTPS so Laravel
 // generates https URLs without changing the app's trust config.
 if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') {
