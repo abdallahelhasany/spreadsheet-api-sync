@@ -86,7 +86,7 @@ pre{overflow-x:auto;max-width:100%}
   .site-header .inner,.header-in,.header-inner,.topbar,.topbar .wrap{flex-wrap:wrap;height:auto;min-height:0;gap:6px 12px;padding-left:16px;padding-right:16px;padding-top:10px;padding-bottom:10px}
   .site-header .inner>div,.header-in>div,.header-inner>div{min-width:0}
   .brand,.brand small,.brand span,.wordmark,.product{white-space:normal}
-  .nav,.topnav,.topbar nav{order:5;flex:0 0 100%;width:100%;max-width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin-left:0}
+  .nav,.topnav,.topbar nav{order:5;flex:0 0 100%;width:100%;max-width:100%;display:flex;flex-wrap:wrap !important;overflow:visible;gap:4px;margin-left:0}
   .nav a,.topnav a,.topbar nav a{white-space:nowrap;flex:0 0 auto;padding:10px 12px}
   .topnav{flex-wrap:wrap;overflow:visible}
   .userbox,.who{flex-wrap:wrap;gap:6px 10px;margin-left:auto}
@@ -97,8 +97,9 @@ pre{overflow-x:auto;max-width:100%}
   .card,.panel,.stat{padding-left:16px;padding-right:16px;max-width:100%;box-sizing:border-box}
   .card:has(table),.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  th,td{white-space:nowrap}
-  td.title,td.wrap-text{white-space:normal;min-width:180px}
+  th,td{padding:9px 10px !important;font-size:13px;min-width:72px;overflow-wrap:break-word;word-break:normal}
+  td.num,td.right,th.num,th.right,td:first-child{white-space:nowrap}
+  td a.btn,td .btn{white-space:nowrap}
   .btn,button,input[type=submit]{min-height:44px}
   .btn.small,.btn.sm,.btn.quiet,.link-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
   input,select,textarea{font-size:16px !important;min-height:44px;max-width:100%;box-sizing:border-box}

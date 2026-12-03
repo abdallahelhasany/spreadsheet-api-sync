@@ -1,4 +1,4 @@
-@php($editing = $profile->exists)
+@php $editing = $profile->exists; @endphp
 <form method="POST" action="{{ $editing ? route('profiles.update', $profile) : route('profiles.store') }}" enctype="multipart/form-data">
   @csrf
   @if($editing) @method('PUT') @endif
