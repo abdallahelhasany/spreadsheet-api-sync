@@ -24,5 +24,6 @@
       <button type="submit" class="btn" style="width:100%">Log in</button>
     </form>
   </div>
+  <p class="demo-note">Demo accounts: <code>admin@sync.test</code> (admin), <code>member@sync.test</code> (member)<br>Password: <code>password</code></p>
 </div>
 @endsection
