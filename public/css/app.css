@@ -75,3 +75,37 @@ form.inline{display:inline}
 .diff-same{color:var(--muted)}
 .diff-new{color:var(--ok);font-weight:500}
 .diff-old{color:var(--danger);text-decoration:line-through}
+
+/* ---- Mobile (phone) layout ---- */
+img,svg,canvas,video{max-width:100%;height:auto}
+pre,code{overflow-wrap:anywhere}
+pre{overflow-x:auto;max-width:100%}
+@media (max-width:760px){
+  html,body{overflow-x:hidden}
+  body{font-size:15px}
+  .site-header .inner,.header-in,.header-inner,.topbar,.topbar .wrap{flex-wrap:wrap;height:auto;min-height:0;gap:6px 12px;padding-left:16px;padding-right:16px;padding-top:10px;padding-bottom:10px}
+  .site-header .inner>div,.header-in>div,.header-inner>div{min-width:0}
+  .brand,.brand small,.brand span,.wordmark,.product{white-space:normal}
+  .nav,.topnav,.topbar nav{order:5;flex:0 0 100%;width:100%;max-width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin-left:0}
+  .nav a,.topnav a,.topbar nav a{white-space:nowrap;flex:0 0 auto;padding:10px 12px}
+  .topnav{flex-wrap:wrap;overflow:visible}
+  .userbox,.who{flex-wrap:wrap;gap:6px 10px;margin-left:auto}
+  main,.main,.wrap,.page .wrap{padding-left:16px;padding-right:16px;max-width:100%;box-sizing:border-box}
+  main,.main{padding-top:20px;padding-bottom:32px}
+  .grid,.grid.cols-2,.grid.cols-3,.grid.cols-4,.split,.split.wide,.form-grid,.form-row,.filters,.step-edit,.row,.cards,.stats{grid-template-columns:1fr !important}
+  .grid>*,.split>*,.form-grid>*,.filters>*,.form-row>*{min-width:0}
+  .card,.panel,.stat{padding-left:16px;padding-right:16px;max-width:100%;box-sizing:border-box}
+  .card:has(table),.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  th,td{white-space:nowrap}
+  td.title,td.wrap-text{white-space:normal;min-width:180px}
+  .btn,button,input[type=submit]{min-height:44px}
+  .btn.small,.btn.sm,.btn.quiet,.link-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+  input,select,textarea{font-size:16px !important;min-height:44px;max-width:100%;box-sizing:border-box}
+  textarea{min-height:110px}
+  input[type=checkbox],input[type=radio]{min-height:0}
+  .btn-row,.actions,.toolbar,.page-head,.page-header,.head{flex-wrap:wrap;gap:8px}
+  .btn-row .btn,.actions .btn{flex:1 1 auto}
+  h1{font-size:22px;overflow-wrap:anywhere}
+  .flash,.alert{overflow-wrap:anywhere}
+}
